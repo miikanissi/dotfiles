@@ -11,7 +11,6 @@ _run() {
 autorandr -c
 
 source ~/.bashrc
-source ~/.xprofile
 xrdb .Xresources &
 
 # keyboard
