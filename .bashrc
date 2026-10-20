@@ -74,7 +74,15 @@ alias gps='git push'
 alias gpl='git pull'
 alias gc='git commit'
 alias ga='git add'
-alias gs='git status'
+# git status with the repo root and origin on top
+gs() {
+    local top url
+    top=$(git rev-parse --show-toplevel) || return
+    url=$(git remote get-url origin 2>/dev/null)
+    top=${top/#$HOME/\~}
+    printf '\033[1m%s\033[0m  \033[2m%s\033[0m\n' "$top" "${url:-no remote}"
+    git status "$@"
+}
 alias gd='git diff'
 alias gl='git log --pretty="format:%C(yellow)%h %Cred%ar %Cblue%an%Cgreen%d %Creset%s" --graph --date=short'
 alias dotfiles='git --git-dir=$HOME/dotfiles/ --work-tree=$HOME'
@@ -135,10 +143,15 @@ if [ -f "$HOME"/.local/bin/complete_alias ] && ! shopt -oq posix; then
     complete -F _complete_alias gpl
     complete -F _complete_alias gc
     complete -F _complete_alias ga
-    complete -F _complete_alias gs
     complete -F _complete_alias gd
     complete -F _complete_alias gl
     complete -F _complete_alias dotfiles
+fi
+
+# gs is a function, so it borrows git's own status completion
+if [ -f /usr/share/bash-completion/completions/git ] && ! shopt -oq posix; then
+    . /usr/share/bash-completion/completions/git
+    __git_complete gs _git_status
 fi
 
 # exports
