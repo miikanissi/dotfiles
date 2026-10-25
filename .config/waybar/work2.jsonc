@@ -1,0 +1,44 @@
+// -*- mode: jsonc -*-
+{
+    "layer": "top",
+    "position": "top",
+    "height": 42,
+    "reload_style_on_change": true,
+    "spacing": 4,
+    "modules-left": [
+        "sway/workspaces"
+    ],
+    "modules-center": [
+        "clock",
+        "privacy",
+        "mpd"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "custom/microphone",
+        "custom/voice",
+        "custom/theme",
+        "idle_inhibitor",
+        "network",
+        "bluetooth",
+        "battery",
+        "custom/notification",
+        "tray",
+        "group/group-power"
+    ],
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "warp-on-scroll": false,
+        "format": "{name}",
+        "persistent-workspaces": {
+            "8": [],
+            "9": [],
+            "10": []
+        },
+        "persistent-only": true
+    },
+    "include": [
+        "~/.config/waybar/modules.json"
+    ]
+}

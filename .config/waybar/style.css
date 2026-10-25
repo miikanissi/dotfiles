@@ -47,6 +47,7 @@ window#waybar {
 #wireplumber,
 #custom-media,
 #custom-microphone,
+#custom-voice,
 #custom-notification,
 #custom-theme,
 #tray,
@@ -138,6 +139,19 @@ window#waybar {
 
 #custom-microphone.on {
     color: @sway_success;
+}
+
+#custom-voice.idle {
+    color: @sway_text;
+    opacity: 0.5;
+}
+
+#custom-voice.dictation {
+    color: @sway_warning;
+}
+
+#custom-voice.meeting {
+    color: @sway_error;
 }
 
 #privacy-item {

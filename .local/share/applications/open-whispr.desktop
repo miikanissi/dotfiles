@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=OpenWhispr
+Exec=/home/m/.local/bin/openwhispr-sway %U
+Terminal=false
+Type=Application
+Icon=open-whispr
+StartupWMClass=OpenWhispr
+Comment=A desktop dictation application using whisper.cpp for speech-to-text transcription
+MimeType=x-scheme-handler/openwhispr;
+Categories=Utility;

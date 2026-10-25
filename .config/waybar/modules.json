@@ -1,10 +1,4 @@
 {
-  "sway/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": true,
-    "warp-on-scroll": false,
-    "format": "{name}"
-  },
   "idle_inhibitor": {
     "format": "{icon} ",
     "format-icons": {
@@ -125,6 +119,21 @@
     "format-icons": {
       "on": "",
       "muted": ""
+    }
+  },
+  "custom/voice": {
+    "exec": "~/.config/waybar/voice.sh",
+    "interval": 2,
+    "on-click": "~/.config/waybar/voice.sh --meeting; pkill -SIGRTMIN+3 waybar",
+    "on-click-right": "~/.config/waybar/voice.sh --dictation; pkill -SIGRTMIN+3 waybar",
+    "signal": 3,
+    "return-type": "json",
+    "format": "{icon}",
+    "format-icons": {
+      "off": "",
+      "idle": "\uf192",
+      "dictation": "\uf130",
+      "meeting": "\uf111"
     }
   },
   "custom/theme": {

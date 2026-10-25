@@ -1,10 +1,10 @@
 // -*- mode: jsonc -*-
 {
-    "layer": "top", 
-    "position": "top", 
+    "layer": "top",
+    "position": "top",
     "height": 42,
     "reload_style_on_change": true,
-    "spacing": 4, 
+    "spacing": 4,
     "modules-left": [
         "sway/workspaces"
     ],
@@ -16,6 +16,7 @@
     "modules-right": [
         "pulseaudio",
         "custom/microphone",
+        "custom/voice",
         "custom/theme",
         "idle_inhibitor",
         "network",
@@ -25,6 +26,12 @@
         "tray",
         "group/group-power"
     ],
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}"
+    },
     "include": [
         "~/.config/waybar/modules.json"
     ]

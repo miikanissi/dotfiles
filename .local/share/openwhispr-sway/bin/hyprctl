@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fake hyprctl for OpenWhispr on sway. OpenWhispr only exports its D-Bus hotkey
+# interface (com.openwhispr.App) when it thinks it runs on Hyprland; this answers
+# its probes and swallows its bind calls. The real binds live in ~/.config/sway/voice.conf.
+case "$1" in
+    version) echo "Hyprland (openwhispr-sway shim)" ;;
+    systeminfo) echo "configProvider: hyprlang" ;;
+    *) echo ok ;;
+esac

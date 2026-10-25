@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start OpenWhispr so sway can drive it over D-Bus. See ~/.local/share/openwhispr-sway/bin/hyprctl.
+# Plan: ~/dev/own/plans/2026-10-25-voice-openwhispr-hq.md
+shim="$HOME/.local/share/openwhispr-sway"
+export HYPRLAND_INSTANCE_SIGNATURE=openwhispr-sway
+export HYPRLAND_CONFIG="$shim/hyprland.conf"
+export PATH="$shim/bin:$PATH"
+exec /opt/OpenWhispr/open-whispr "$@"
