@@ -91,6 +91,13 @@ chmod +x ~/.local/bin/install_nerd_fonts_ubuntu_mono.sh
 ~/.local/bin/install_nerd_fonts_ubuntu_mono.sh
 ```
 
+The light and dark Modus icon themes are attached to a release instead of being in git.
+This downloads them to `~/.icons`:
+
+```bash
+~/.local/bin/install_icon_themes.sh
+```
+
 To automatically run my keyboard setup script when keyboard is attached, we need to
 create a udev rule in `/etc/udev/rules.d/99-keyboard.rules`. You can find the vendor and
 model ID for all USB devices by running the command `lsusb`:

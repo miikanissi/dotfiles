@@ -10,3 +10,4 @@ accounts.conf
 .config/globalconfs/fstab
 .config/globalconfs/crypttab
 .local/bin/rsync_website.sh
+.icons/oomox-*/
