@@ -122,8 +122,8 @@ vim.opt.rtp:prepend(lazypath)
 -- Install and setup plugins with lazy.nvim
 require("lazy").setup({
 	{
-		dir = "~/dev/own/modus-themes.nvim",
-		-- "miikanissi/modus-themes.nvim", -- Modus themes
+		"miikanissi/modus-themes.nvim", -- Modus themes
+		dev = true,
 		priority = 1000,
 		config = function()
 			require("modus-themes").setup({
@@ -1067,4 +1067,7 @@ require("lazy").setup({
 			vim.fn["mkdp#util#install"]()
 		end,
 	},
+}, {
+	-- Use my own checkout of a "dev" plugin when there is one, GitHub otherwise
+	dev = { path = "~/dev/own", fallback = true },
 })
