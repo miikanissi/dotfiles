@@ -121,20 +121,19 @@
       "muted": ""
     }
   },
-  "custom/voice": {
-    "exec": "~/.config/waybar/voice.sh",
-    "interval": 2,
-    "on-click": "~/.config/waybar/voice.sh --meeting; pkill -SIGRTMIN+3 waybar",
-    "on-click-right": "~/.config/waybar/voice.sh --dictation; pkill -SIGRTMIN+3 waybar",
-    "signal": 3,
+  "custom/keys": {
+    "exec": "~/.local/bin/sway-keys",
+    "interval": 60,
     "return-type": "json",
-    "format": "{icon}",
-    "format-icons": {
-      "off": "",
-      "idle": "\uf192",
-      "dictation": "\uf130",
-      "meeting": "\uf111"
-    }
+    "tooltip": true
+  },
+  "custom/wispr": {
+    "exec": "~/.local/bin/wispr-flow status --json",
+    "interval": 5,
+    "signal": 4,
+    "return-type": "json",
+    "on-click": "~/.local/bin/wispr-flow",
+    "on-click-right": "~/.local/bin/wispr-flow toggle"
   },
   "custom/theme": {
     "exec": "~/.config/waybar/theme_toggle.sh -q",

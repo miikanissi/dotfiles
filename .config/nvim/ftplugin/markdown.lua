@@ -61,7 +61,7 @@ if require("zk.util").notebook_root(vim.fn.expand("%:p")) ~= nil then
 	map(
 		"v",
 		"<leader>za",
-		":'<,'>lua vim.lsp.buf.range_code_action()<CR>",
+		"<Cmd>lua vim.lsp.buf.code_action()<CR>",
 		{ noremap = true, silent = false, desc = "[Z]k Code [A]ctions" }
 	)
 end

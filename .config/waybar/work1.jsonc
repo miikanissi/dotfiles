@@ -16,7 +16,8 @@
     "modules-right": [
         "pulseaudio",
         "custom/microphone",
-        "custom/voice",
+        "custom/wispr",
+        "custom/keys",
         "custom/theme",
         "idle_inhibitor",
         "network",

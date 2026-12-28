@@ -84,6 +84,7 @@ gs() {
     git status "$@"
 }
 alias gd='git diff'
+alias gds='git diff --stat --color'
 alias gl='git log --pretty="format:%C(yellow)%h %Cred%ar %Cblue%an%Cgreen%d %Creset%s" --graph --date=short'
 alias dotfiles='git --git-dir=$HOME/dotfiles/ --work-tree=$HOME'
 alias pullall='find . -mindepth 1 -maxdepth 1 -type d -print -exec git -C {} pull \;' # gitpull all subdirectories
@@ -92,29 +93,24 @@ alias python='python3'
 alias cat='batcat'
 alias bat='batcat'
 alias psg='\ps -e --forest | grep' # grep for a running process
-alias em='emacsclient -nw'
 alias yt='yt-dlp --add-metadata -ic'
 alias yta='yt --extract-audio --audio-format mp3 --audio-quality 0'
+alias ytv='yt-dlp -f "bv*+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4'
 alias pubip='dig +short myip.opendns.com @resolver1.opendns.com'
 alias localip="ip address | grep -Eo 'inet (addr:)?([0-9]*\\.){3}[0-9]*' | grep -Eo '([0-9]*\\.){3}[0-9]*' | grep -v '127.0.0.1'"
 alias v='nvim'
 alias docker='sudo docker' # always run docker in sudo, cba with docker permissions
+alias img='loupe'
+alias pdf='evince'
 # personal shortcuts for often used dirs
-alias odoo-addons='cd ~/Documents/odoo/addons'
-
+# cd <name> works from anywhere for clients and own projects
+CDPATH=.:$HOME/dev/clients:$HOME/dev/own:$HOME/dev
 branchall() {
     for i in */; do
         (cd "$i" && echo -n "${i}: " && git rev-parse --abbrev-ref HEAD)
     done
 }
 
-# Generate a pdf from markdown file
-md2pdf() {
-    pandoc --from markdown \
-        --template eisvogel \
-        --pdf-engine=xelatex \
-        -o "${1%.md}.pdf" "$1"
-}
 md2html() {
     pandoc -s --highlight-style=tango -V colorlinks=true -V linkcolor=blue -V urlcolor=blue -V toccolor=gray -o "${1%.md}.html" "$1"
 }
@@ -144,6 +140,7 @@ if [ -f "$HOME"/.local/bin/complete_alias ] && ! shopt -oq posix; then
     complete -F _complete_alias gc
     complete -F _complete_alias ga
     complete -F _complete_alias gd
+    complete -F _complete_alias gds
     complete -F _complete_alias gl
     complete -F _complete_alias dotfiles
 fi
@@ -157,15 +154,31 @@ fi
 # exports
 export BROWSER=/usr/bin/brave-browser
 export TERMINAL="/usr/bin/alacritty"
-export EDITOR=/usr/local/bin/nvim
+export EDITOR=/usr/bin/nvim
 export ZK_NOTEBOOK_DIR=~/Documents/notes/
-export LOCATION=""
 export QT_QPA_PLATFORMTHEME=gtk2
 export _JAVA_AWT_WM_NONREPARENTING=1
 export PATH=~/.local/bin:$PATH
-export PATH=~/.local/bin/statusbar:$PATH
 export PATH=~/node_modules/.bin:$PATH
+export PATH=~/.cargo/bin:$PATH
 export PATH=$PATH:/usr/local/go/bin
 export FZF_DEFAULT_COMMAND='rg --files' # use ripgrep with fzf
 export FZF_DEFAULT_OPTS="--layout=reverse --height=60% --preview-window=down:99%:wrap"
 export SESSION_MANAGER=
+# private settings and tokens, not in the dotfiles repo
+[ -f ~/.bashrc.local ] && . ~/.bashrc.local
+
+
+# pnpm
+export PNPM_HOME="/home/m/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+source "$(git rev-parse --show-toplevel 2>/dev/null)/make_completion.bash" 2>/dev/null || true

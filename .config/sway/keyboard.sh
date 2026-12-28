@@ -14,7 +14,7 @@ swaymsg input type:touchpad events disabled
 
 # Set pointer acceleration and profile for all pointers
 for id in $(swaymsg -t get_inputs | jq -r '.[] | select(.type=="pointer") | .identifier'); do
-    swaymsg input "$id" accel_profile flat
-    swaymsg input "$id" pointer_accel 0.7
+    swaymsg input "$id" accel_profile adaptive
+    swaymsg input "$id" pointer_accel 1
 done
 

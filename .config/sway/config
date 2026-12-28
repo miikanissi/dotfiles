@@ -50,8 +50,6 @@ for_window [class=".*"] title_format "*%title"
 
 # custom window rules
 for_window [title="ncmpcpp"] floating enable
-for_window [title="odoo-logs"] floating enable
-for_window [title="odoo-logs"] resize set 1400 900
 for_window [app_id="^modo-float$"] floating enable
 for_window [app_id="^modo-float$"] resize set 1400 900
 
@@ -123,7 +121,6 @@ bindsym $mod+Shift+Print exec "~/.local/bin/wf-recorder.sh"
 # start miscellaneous applications
 bindsym $mod+s exec "signal-desktop --start-in-tray --use-tray-icon"
 bindsym $mod+m exec "alacritty -t ncmpcpp -e ncmpcpp"
-bindsym $mod+o exec "alacritty -t odoo-logs -e ~/.local/bin/odoo-logs -C example-odoo18"
 # modo ui: focus the open one, or launch it
 bindsym $mod+u exec "swaymsg -t get_tree | grep -q '\"app_id\": \"modo-float\"' && swaymsg '[app_id=\"^modo-float$\"] focus' || alacritty --class modo-float -t modo -e modo ui"
 
@@ -246,5 +243,4 @@ exec export -p > $HOME/.sway-session
 bindsym $mod+c exec "swaymsg '[app_id=\"^hq$\"] focus' || alacritty --class hq -t hq -e hq"
 # END hq
 
-# OpenWhispr voice binds
-include ~/.config/sway/voice.conf
+include ~/.config/sway/wispr.conf

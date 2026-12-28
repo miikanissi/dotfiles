@@ -8,7 +8,6 @@ X,alacritty,A cross-platform OpenGL terminal emulator
 ,bc,A command line calculator
 ,blueman,Bluetooth manager
 X,brave-browser,Le Lion Browser
-,bspwm,A tiling window manager
 ,btop,Better htop
 ,byzanz,A screenrecording utility
 ,cifs-utils,Mount SMB shares
@@ -21,14 +20,11 @@ X,brave-browser,Le Lion Browser
 ,cryptsetup-initramfs, Manage LUKS encryptions
 ,curl,A tool to transfer data to or from a server
 X,docker,Containers for dev
-,dunst,A notification daemon
 ,easytag,A program to add tags to songs
 ,eject,Eject specified devices
 ,elementary-icon-theme,Elementary OS icon themes
-,emacs-gtk,Not a text editor
 ,feh,A fast and light image viewer
 ,ffmpeg,A command-line video manipulation tool
-,firefox-esr,Firefox Extended Support Release
 ,firmware-amd-graphics,Free and non-free drivers for AMD GPU
 ,firmware-iwlwifi,Drivers for Intel wifi cards
 ,firmware-linux,Free and non-free drivers
@@ -45,7 +41,6 @@ X,fzf,A command-line fuzzy-finder
 ,gimp,Graphics and image editor
 ,git,A version control system
 X,go,Golang programming language
-,gsimplecal,A simple calendar application
 ,gzip,Compress files
 ,htop,An interactive process viewer
 ,hugo,Static site generator framework
@@ -85,17 +80,14 @@ X,nodejs,Back-end JavaScript runtime environment
 ,pandoc,Latex document rendering
 ,pavucontrol,Pulse Audio Volume Control
 ,pcmanfm,A file browser
-,picom,A lightweight compositor for X11
 ,plymouth,Graphical boot splash
 ,plymouth-themes,Graphical boot splash themes
-,polybar,A status bar
 P,pre-commit,Git hook scripts
 ,python3,Python Programming Language
 ,python3-pip,Package Installer for Python
 ,python3-venv,Create Python virtual environments
 ,qbittorrent,Share files legally
 ,qt5ct,Customize QT5 theme
-,redshift,Adjusts the color temperature of your screen
 ,ripgrep,A line-oriented search tool that recursively searches the current directory for a regex pattern
 ,rofi,An application launcher
 ,rsync,synchronizes remote and local files
@@ -105,13 +97,16 @@ P,pre-commit,Git hook scripts
 ,ssh,The Secure Shell Protocol
 ,suckless-tools,Tools that suck less
 ,sudo,Run programs as superuser
-,sxhkd,A keyboard shortcut daemon
+,sway,A tiling Wayland compositor
+,sway-notification-center,A notification center
+,swayidle,Idle handling for sway
+,swaylock,A screen locker
 ,sxiv,Simple X Image Viewer
-,tidy,Html/Xml parser
 ,texlive-extra-utils,Latex utilities
 ,texlive-fonts-utils,Latex utilities
 ,texlive-latex-extra,Latex utilities
 ,texlive-latex-recommended,Latex utilities
+,tidy,Html/Xml parser
 ,tlp,Optimize laptop battery life
 ,tmux,Terminal multiplexer
 ,tree,A recursive directory listing program
@@ -120,7 +115,10 @@ P,pre-commit,Git hook scripts
 ,uuid-dev,Universally Unique ID library
 ,veracrypt,Encrypted files
 ,vim-gtk3,A text editor
+,waybar,A status bar
 ,wget,Retrieve files from the internet
+,wl-clipboard,Copy and paste at the command-line on Wayland
+,wlsunset,Adjusts the color temperature of your screen
 ,wmctrl,Control EWMH compatible X window window managers
 ,x11-xkb-utils,X11 keyboard utilities
 ,xarchiver,GTK+ frontend to various CLI archivers

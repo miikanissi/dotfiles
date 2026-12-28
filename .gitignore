@@ -2,3 +2,11 @@
 .smbcredentials
 id_rsa
 accounts.conf
+.bashrc.local
+.gitconfig.local
+.env
+*.bak-*
+.config/nvim/private-snippets/
+.config/globalconfs/fstab
+.config/globalconfs/crypttab
+.local/bin/rsync_website.sh

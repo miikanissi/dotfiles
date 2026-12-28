@@ -3,10 +3,6 @@
 
 ALACRITTY_DARK=(sed -i 's/modus-operandi.toml/modus-vivendi.toml/g' ~/.config/alacritty/theme.toml)
 ALACRITTY_LIGHT=(sed -i 's/modus-vivendi.toml/modus-operandi.toml/g' ~/.config/alacritty/theme.toml)
-DUNST_DARK_COMMENT=(sed -i '/^# BEGIN DARK$/,/^# END DARK$/ s/^/#/' ~/.config/dunst/dunstrc)
-DUNST_DARK_UNCOMMENT=(sed -i '/^## BEGIN DARK$/,/^## END DARK$/ s/^#//' ~/.config/dunst/dunstrc)
-DUNST_LIGHT_COMMENT=(sed -i '/^# BEGIN LIGHT$/,/^# END LIGHT$/ s/^/#/' ~/.config/dunst/dunstrc)
-DUNST_LIGHT_UNCOMMENT=(sed -i '/^## BEGIN LIGHT$/,/^## END LIGHT$/ s/^#//' ~/.config/dunst/dunstrc)
 TMUX_DARK_COMMENT=(sed -i '/^# BEGIN DARK$/,/^# END DARK$/ s/^/#/' ~/.config/tmux/tmux.conf)
 TMUX_DARK_UNCOMMENT=(sed -i '/^## BEGIN DARK$/,/^## END DARK$/ s/^#//' ~/.config/tmux/tmux.conf)
 TMUX_LIGHT_COMMENT=(sed -i '/^# BEGIN LIGHT$/,/^# END LIGHT$/ s/^/#/' ~/.config/tmux/tmux.conf)
@@ -58,14 +54,8 @@ query() {
 }
 refresh() {
     xrdb ~/.Xresources
-    if pgrep -x dunst >/dev/null; then
-        killall -q dunst && dunst --config ~/.config/dunst/dunstrc >/dev/null 2>&1 &
-    fi
     killall -q pcmanfm
     /usr/bin/batcat cache --build >/dev/null
-    if [[ "$(wmctrl -m | grep Name | awk '{print $2}')" == "LG3D" ]]; then
-        bspc wm -r >/dev/null 2>&1
-    fi
     if [[ "$(wmctrl -m | grep Name | awk '{print $2}')" == "wlroots" ]]; then
         pkill waybar && swaymsg reload
     fi
@@ -90,8 +80,6 @@ reload_running() {
 }
 dark() {
     if grep -q '^!! BEGIN DARK$' ~/.Xresources; then
-        "${DUNST_DARK_UNCOMMENT[@]}"
-        "${DUNST_LIGHT_COMMENT[@]}"
         "${TMUX_DARK_UNCOMMENT[@]}"
         "${TMUX_LIGHT_COMMENT[@]}"
         "${BAT_DARK_UNCOMMENT[@]}"
@@ -115,8 +103,6 @@ dark() {
 }
 light() {
     if grep -q '^!! BEGIN LIGHT$' ~/.Xresources; then
-        "${DUNST_LIGHT_UNCOMMENT[@]}"
-        "${DUNST_DARK_COMMENT[@]}"
         "${TMUX_LIGHT_UNCOMMENT[@]}"
         "${TMUX_DARK_COMMENT[@]}"
         "${BAT_LIGHT_UNCOMMENT[@]}"

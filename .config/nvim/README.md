@@ -119,13 +119,6 @@ sudo apt install clang cmake libclang-dev python3-pip nodejs golang shellcheck \
 | `<leader>cd` | LSP: Jump to the definition of the symbol under cursor                                 | Normal         |
 | `<leader>ct` | LSP: Jump to the definition of the type of the symbol under cursor                     | Normal         |
 | `<leader>ch` | LSP: Displays hover information about the symbol under the cursor in a floating window | Normal         |
-| `<leader>ho` | Copilot: [O]pen                                                                        | Normal, Visual |
-| `<leader>he` | Copilot: [E]xplain Selection                                                           | Normal, Visual |
-| `<leader>hr` | Copilot: [R]eview Selection                                                            | Normal, Visual |
-| `<leader>hf` | Copilot: [F]ix Selection                                                               | Normal, Visual |
-| `<leader>hi` | Copilot: [I]mprove / Optimize Selection                                                | Normal, Visual |
-| `<leader>hd` | Copilot: Create [D]ocumentation for Selection                                          | Normal, Visual |
-| `<leader>ht` | Copilot: Create [T]ests for Selection                                                  | Normal, Visual |
 | `<C-d>`      | Cmp: Scroll docs up                                                                    | Insert, Select |
 | `<C-f>`      | Cmp: Scroll docs down                                                                  | Insert, Select |
 | `<C-j>`      | Cmp: Select next item or complete                                                      | Insert, Select |

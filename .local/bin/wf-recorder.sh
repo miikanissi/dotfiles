@@ -14,6 +14,7 @@ FILENAME="$(date '+%Y-%m-%d_%H-%M-%S').mp4"
 OUTPUT_PATH="$OUTPUT_DIR/$FILENAME"
 
 REGION=$(slurp)
-notify-send "wf-recorder" "Recording started in region: $REGION"
+notify-send "wf-recorder" "Recording started in region: $REGION\nStop recording with the same shortcut."
 
-wf-recorder -g "$REGION" -f "$OUTPUT_PATH" & disown
+wf-recorder -g "$REGION" -f "$OUTPUT_PATH" &
+disown

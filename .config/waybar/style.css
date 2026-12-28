@@ -47,22 +47,21 @@ window#waybar {
 #wireplumber,
 #custom-media,
 #custom-microphone,
-#custom-voice,
-#custom-notification,
+#custom-wispr,
 #custom-theme,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
-#language,
-#privacy,
+#custom-notification,
+#custom-power,
 #custom-quit,
 #custom-lock,
 #custom-reboot,
-#custom-power,
+#custom-keys,
+#idle_inhibitor,
+#privacy,
+#tray,
+#mode,
 #mpd {
-    padding: 0 10px;
+    padding: 0 8px;
+    color: @sway_text;
 }
 
 #mpd.disconnected,
@@ -141,23 +140,28 @@ window#waybar {
     color: @sway_success;
 }
 
-#custom-voice.idle {
-    color: @sway_text;
-    opacity: 0.5;
-}
-
-#custom-voice.dictation {
-    color: @sway_warning;
-}
-
-#custom-voice.meeting {
-    color: @sway_error;
-}
-
 #privacy-item {
     color: @sway_warning;
 }
 
 #custom-power {
     color: @sway_error;
+}
+
+#custom-wispr.off {
+    opacity: 0.5;
+}
+
+#custom-wispr.work {
+    color: @sway_warning;
+    font-weight: bold;
+}
+
+#custom-wispr.both {
+    color: @sway_error;
+    font-weight: bold;
+}
+
+#custom-keys.missing {
+    color: @sway_warning;
 }

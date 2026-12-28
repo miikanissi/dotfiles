@@ -8,10 +8,9 @@ vim.g.maplocalleader = " "
 
 vim.opt.title = true
 -- SETTINGS
--- Debug log level
--- vim.lsp.set_log_level("INFO") -- Set to "DEBUG", "WARN", "INFO", "ERROR", or "OFF"
+-- vim.lsp.log.set_level("INFO") -- Set to "DEBUG", "WARN", "INFO", "ERROR", or "OFF"
 vim.opt.termguicolors = true -- Use full colors
-vim.opt.background = "light" -- Background color
+vim.opt.background = "dark" -- Background color
 vim.o.hlsearch = true -- Highlight on search
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>") -- Clear search on escape
 vim.opt.clipboard = "unnamedplus" -- Share system clipboard
@@ -45,7 +44,6 @@ vim.opt.eb = false -- No error bells
 vim.opt.swapfile = false -- No swap file
 vim.opt.backup = false -- No backup file
 vim.opt.undofile = true -- Makes undofile for history
-vim.opt.lazyredraw = true -- No redraw
 vim.opt.updatetime = 200 -- Default is 4000 - more updates
 vim.opt.timeoutlen = 300 -- Default is 1000 - faster
 vim.opt.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add" -- location of spellfile
@@ -60,6 +58,15 @@ vim.keymap.set("n", "gh", "0", { desc = "[G]oto Beginning of Line [H]", silent =
 vim.keymap.set("n", "gl", "$", { desc = "[G]oto End of Line [L]", silent = true })
 vim.keymap.set("n", "U", "<C-R>", { desc = "Redo", silent = true })
 
+-- Terminal mode: Esc always leaves to Terminal-Normal mode, like leaving Insert
+-- mode elsewhere. <C-g> sends a real Esc byte straight to the job underneath,
+-- for when the running program (nested vim, fzf, etc.)
+-- needs an actual Esc keypress rather than Neovim intercepting it.
+vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Terminal: Leave to Normal Mode" })
+vim.keymap.set("t", "<C-g>", function()
+	vim.fn.chansend(vim.b.terminal_job_id, "\27")
+end, { desc = "Terminal: Send Real Esc" })
+
 -- Quickfix list mappings
 vim.keymap.set("n", "<leader>qo", ":copen<CR>", { desc = "[Q]uickfix [O]pen" })
 vim.keymap.set("n", "<leader>qc", ":cclose<CR>", { desc = "[Q]uickfix [C]lose" })
@@ -70,22 +77,29 @@ vim.keymap.set("n", "<leader>qk", ":cprev<CR>", { desc = "[Q]uickfix Previous [K
 local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.hl_op()
 	end,
 	group = highlight_group,
 	pattern = "*",
 })
 
 -- Diagnostic keymaps
+local function open_diagnostic_float(_, bufnr)
+	vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+end
 vim.keymap.set("n", "<leader>de", vim.diagnostic.open_float, { desc = "[D]iagnostics: Open [E]rrors" })
-vim.keymap.set("n", "<leader>dk", vim.diagnostic.goto_prev, { desc = "[D]iagnostics: Goto Previous [K]" })
-vim.keymap.set("n", "<leader>dj", vim.diagnostic.goto_next, { desc = "[D]iagnostics: Goto Next [J]]" })
+vim.keymap.set("n", "<leader>dk", function()
+	vim.diagnostic.jump({ count = -1, on_jump = open_diagnostic_float })
+end, { desc = "[D]iagnostics: Goto Previous [K]" })
+vim.keymap.set("n", "<leader>dj", function()
+	vim.diagnostic.jump({ count = 1, on_jump = open_diagnostic_float })
+end, { desc = "[D]iagnostics: Goto Next [J]]" })
 vim.keymap.set("n", "<leader>dq", vim.diagnostic.setqflist, { desc = "[D]iagnostics: Set [Q]uickfix" })
 
 -- Show diagnostic source on diagnostic window
 vim.diagnostic.config({
 	float = {
-		source = "always",
+		source = true,
 	},
 	virtual_text = false,
 })
@@ -93,7 +107,7 @@ vim.diagnostic.config({
 -- PLUGIN SETTINGS
 -- Ensure lazy.nvim (plugin manager) is installed
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
 	vim.fn.system({
 		"git",
 		"clone",
@@ -108,7 +122,8 @@ vim.opt.rtp:prepend(lazypath)
 -- Install and setup plugins with lazy.nvim
 require("lazy").setup({
 	{
-		"miikanissi/modus-themes.nvim", -- Modus themes
+		dir = "~/dev/own/modus-themes.nvim",
+		-- "miikanissi/modus-themes.nvim", -- Modus themes
 		priority = 1000,
 		config = function()
 			require("modus-themes").setup({
@@ -121,8 +136,13 @@ require("lazy").setup({
 	},
 
 	{
-		"NvChad/nvim-colorizer.lua", -- Highlight colors and colorcodes
-		opts = { user_default_options = { names = false } },
+		"catgoose/nvim-colorizer.lua", -- Highlight colors and colorcodes
+		opts = {
+			user_default_options = {
+				names = false,
+				css = true,
+			},
+		},
 	},
 
 	{
@@ -162,32 +182,7 @@ require("lazy").setup({
 		main = "ibl",
 		event = "VimEnter",
 		config = function()
-			local highlight = {
-				"RainbowRed",
-				"RainbowYellow",
-				"RainbowBlue",
-				"RainbowOrange",
-				"RainbowGreen",
-				"RainbowViolet",
-				"RainbowCyan",
-			}
-			local hooks = require("ibl.hooks")
-			-- create the highlight groups in the highlight setup hook, so they are reset
-			-- every time the colorscheme changes
-			hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
-				vim.api.nvim_set_hl(0, "RainbowRed", { fg = "#E06C75" })
-				vim.api.nvim_set_hl(0, "RainbowYellow", { fg = "#E5C07B" })
-				vim.api.nvim_set_hl(0, "RainbowBlue", { fg = "#61AFEF" })
-				vim.api.nvim_set_hl(0, "RainbowOrange", { fg = "#D19A66" })
-				vim.api.nvim_set_hl(0, "RainbowGreen", { fg = "#98C379" })
-				vim.api.nvim_set_hl(0, "RainbowViolet", { fg = "#C678DD" })
-				vim.api.nvim_set_hl(0, "RainbowCyan", { fg = "#56B6C2" })
-			end)
-
-			vim.g.rainbow_delimiters = { highlight = highlight }
-			require("ibl").setup({ scope = { highlight = highlight }, indent = { char = "┊" } })
-
-			hooks.register(hooks.type.SCOPE_HIGHLIGHT, hooks.builtin.scope_highlight_from_extmark)
+			require("ibl").setup({ indent = { char = "┊" } })
 		end,
 	},
 
@@ -314,8 +309,6 @@ require("lazy").setup({
 				{ "<leader>d_", hidden = true },
 				{ "<leader>g", group = "[G]it", mode = { "n", "v" } },
 				{ "<leader>g_", hidden = true },
-				{ "<leader>h", group = "[H]elp / Copilot" },
-				{ "<leader>h_", hidden = true },
 				{ "<leader>q", group = "[Q]uickfix" },
 				{ "<leader>q_", hidden = true },
 				{ "<leader>s", group = "[S]earch" },
@@ -363,116 +356,125 @@ require("lazy").setup({
 
 	{
 		"nvim-treesitter/nvim-treesitter", -- Highlight, edit, and navigate code
-		build = ":TSUpdateSync",
+		branch = "main",
+		lazy = false,
+		build = ":TSUpdate",
 		dependencies = {
-			"nvim-treesitter/nvim-treesitter-textobjects", -- Additional text objects via treesitter
+			{ "nvim-treesitter/nvim-treesitter-textobjects", branch = "main" },
 			"windwp/nvim-ts-autotag", -- Automatically close html/xml tags
 		},
 		config = function()
-			require("nvim-treesitter.configs").setup({
-				ensure_installed = {
-					"bash",
-					"comment",
-					"css",
-					"csv",
-					"diff",
-					"dockerfile",
-					"git_config",
-					"git_rebase",
-					"gitcommit",
-					"gitignore",
-					"go",
-					"gomod",
-					"html",
-					"htmldjango",
-					"javascript",
-					"jsdoc",
-					"json",
-					"lua",
-					"luadoc",
-					"markdown",
-					"markdown_inline",
-					"python",
-					"regex",
-					"rst",
-					"scss",
-					"sql",
-					"typescript",
-					"vim",
-					"vimdoc",
-					"xml",
-					"yaml",
-				},
-				highlight = {
-					enable = true,
-				},
-				incremental_selection = {
-					enable = true,
-					keymaps = {
-						init_selection = "gnn",
-						scope_incremental = "grc",
-						node_incremental = "v",
-						node_decremental = "V",
-					},
-				},
-				indent = {
-					enable = true,
-				},
-				textobjects = {
-					select = {
-						enable = true,
-						lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
-						keymaps = {
-							-- You can use the capture groups defined in textobjects.scm
-							["aa"] = "@parameter.outer",
-							["ia"] = "@parameter.inner",
-							["af"] = "@function.outer",
-							["if"] = "@function.inner",
-							["ac"] = "@class.outer",
-							["ic"] = "@class.inner",
-						},
-					},
-					move = {
-						enable = true,
-						set_jumps = true, -- whether to set jumps in the jumplist
-						goto_next_start = {
-							["]m"] = "@function.outer",
-							["]]"] = "@class.outer",
-						},
-						goto_next_end = {
-							["]M"] = "@function.outer",
-							["]["] = "@class.outer",
-						},
-						goto_previous_start = {
-							["[m"] = "@function.outer",
-							["[["] = "@class.outer",
-						},
-						goto_previous_end = {
-							["[M"] = "@function.outer",
-							["[]"] = "@class.outer",
-						},
-					},
-					swap = {
-						enable = true,
-						swap_next = {
-							["<leader>a"] = "@parameter.inner",
-						},
-						swap_previous = {
-							["<leader>A"] = "@parameter.inner",
-						},
-					},
-				},
+			require("nvim-treesitter").install({
+				"bash",
+				"comment",
+				"css",
+				"csv",
+				"diff",
+				"dockerfile",
+				"git_config",
+				"git_rebase",
+				"gitcommit",
+				"gitignore",
+				"go",
+				"gomod",
+				"html",
+				"htmldjango",
+				"javascript",
+				"jsdoc",
+				"json",
+				"lua",
+				"luadoc",
+				"markdown",
+				"markdown_inline",
+				"python",
+				"regex",
+				"rst",
+				"scss",
+				"sql",
+				"typescript",
+				"vim",
+				"vimdoc",
+				"xml",
+				"yaml",
 			})
+
 			require("nvim-ts-autotag").setup({})
-			vim.opt.foldexpr = "nvim_treesitter#foldexpr()" -- Folding provided by treesitter
+			vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+
+			require("nvim-treesitter-textobjects").setup({
+				select = { lookahead = true },
+				move = { set_jumps = true },
+			})
+
+			local ts_select = require("nvim-treesitter-textobjects.select")
+			vim.keymap.set({ "x", "o" }, "aa", function()
+				ts_select.select_textobject("@parameter.outer", "textobjects")
+			end)
+			vim.keymap.set({ "x", "o" }, "ia", function()
+				ts_select.select_textobject("@parameter.inner", "textobjects")
+			end)
+			vim.keymap.set({ "x", "o" }, "af", function()
+				ts_select.select_textobject("@function.outer", "textobjects")
+			end)
+			vim.keymap.set({ "x", "o" }, "if", function()
+				ts_select.select_textobject("@function.inner", "textobjects")
+			end)
+			vim.keymap.set({ "x", "o" }, "ac", function()
+				ts_select.select_textobject("@class.outer", "textobjects")
+			end)
+			vim.keymap.set({ "x", "o" }, "ic", function()
+				ts_select.select_textobject("@class.inner", "textobjects")
+			end)
+
+			local ts_move = require("nvim-treesitter-textobjects.move")
+			vim.keymap.set({ "n", "x", "o" }, "]m", function()
+				ts_move.goto_next_start("@function.outer", "textobjects")
+			end)
+			vim.keymap.set({ "n", "x", "o" }, "]]", function()
+				ts_move.goto_next_start("@class.outer", "textobjects")
+			end)
+			vim.keymap.set({ "n", "x", "o" }, "]M", function()
+				ts_move.goto_next_end("@function.outer", "textobjects")
+			end)
+			vim.keymap.set({ "n", "x", "o" }, "][", function()
+				ts_move.goto_next_end("@class.outer", "textobjects")
+			end)
+			vim.keymap.set({ "n", "x", "o" }, "[m", function()
+				ts_move.goto_previous_start("@function.outer", "textobjects")
+			end)
+			vim.keymap.set({ "n", "x", "o" }, "[[", function()
+				ts_move.goto_previous_start("@class.outer", "textobjects")
+			end)
+			vim.keymap.set({ "n", "x", "o" }, "[M", function()
+				ts_move.goto_previous_end("@function.outer", "textobjects")
+			end)
+			vim.keymap.set({ "n", "x", "o" }, "[]", function()
+				ts_move.goto_previous_end("@class.outer", "textobjects")
+			end)
+
+			local ts_swap = require("nvim-treesitter-textobjects.swap")
+			vim.keymap.set("n", "<leader>a", function()
+				ts_swap.swap_next("@parameter.inner")
+			end)
+			vim.keymap.set("n", "<leader>A", function()
+				ts_swap.swap_previous("@parameter.inner")
+			end)
+
+			-- Treesitter incremental selection (v=expand, V=shrink)
+			vim.keymap.set("x", "v", "an", { remap = true })
+			vim.keymap.set("x", "V", "in", { remap = true })
+			vim.api.nvim_create_autocmd("FileType", {
+				callback = function(args)
+					pcall(vim.treesitter.start, args.buf)
+				end,
+			})
 		end,
 	},
-
 	{
 		"neovim/nvim-lspconfig", -- Collection of configurations for built-in LSP client
 		dependencies = {
 			-- Automatically install LSPs and tools to stdpath for neovim
-			{ "mason-org/mason.nvim", config = true },
+			"mason-org/mason.nvim",
 			"mason-org/mason-lspconfig.nvim",
 			"nvim-lua/plenary.nvim",
 		},
@@ -495,6 +497,7 @@ require("lazy").setup({
 
 					-- Highlight references under cursor
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
+
 					if client and client.server_capabilities.documentHighlightProvider then
 						local highlight_augroup = vim.api.nvim_create_augroup("mn-lsp-highlight", { clear = false })
 						vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
@@ -538,11 +541,6 @@ require("lazy").setup({
 			})
 
 			-- Configure LSP servers
-			local words = {}
-			for word in io.open(vim.fn.stdpath("config") .. "/spell/en.utf-8.add", "r"):lines() do
-				table.insert(words, word)
-			end
-
 			vim.lsp.config("*", {
 				capabilities = vim.tbl_deep_extend(
 					"force",
@@ -589,15 +587,6 @@ require("lazy").setup({
 					},
 				},
 			})
-			vim.lsp.config("ltex", {
-				settings = {
-					ltex = {
-						dictionary = {
-							["en-US"] = words,
-						},
-					},
-				},
-			})
 			vim.lsp.config("lua_ls", {
 				settings = {
 					Lua = {
@@ -624,9 +613,8 @@ require("lazy").setup({
 					"html",
 					"jedi_language_server",
 					"jsonls",
-					"ltex",
 					"lua_ls",
-					"ruff",
+					"ruff@0.15.22",
 				},
 			})
 
@@ -745,8 +733,8 @@ require("lazy").setup({
 				html = { "prettier", lsp_format = "last" },
 				htmldjango = { "djlint", lsp_format = "last" },
 				xml = { "prettier", lsp_format = "last" },
-				css = { "prettier", lsp_format = "last" },
-				scss = { "prettier", lsp_format = "last" },
+				css = { "prettier", lsp_format = "fallback" },
+				scss = { "prettier", lsp_format = "fallback" },
 				json = { "prettier", lsp_format = "last" },
 				yaml = { "prettier", lsp_format = "last" },
 				sh = { "shfmt", lsp_format = "last" },
@@ -772,153 +760,19 @@ require("lazy").setup({
 			{ "L3MON4D3/LuaSnip", version = "v2.*" }, -- Snippets plugin
 			"saadparwaiz1/cmp_luasnip", -- Snippets autocompletion
 			"windwp/nvim-autopairs", -- Automatically close pairs
-			"zbirenbaum/copilot.lua", -- GitHub Copilot integration
-			"zbirenbaum/copilot-cmp", -- GitHub Copilot as a completion source
-			{ "CopilotC-Nvim/CopilotChat.nvim", branch = "main", build = "make tiktoken" }, -- GitHub Copilot chat
 			"nvim-lua/plenary.nvim",
 		},
 		config = function()
 			local cmp = require("cmp")
 
-			-- Copilot setup
-			require("copilot").setup({
-				suggestion = { enabled = false },
-				panel = { enabled = false },
-				auto_refresh = true,
-			})
-			require("copilot_cmp").setup()
-			require("CopilotChat").setup({
-				model = "gpt-4.1",
-				question_header = "## Miika",
-				chat_autocomplete = true,
-				context = "buffers",
-				sticky = "#buffers",
-				-- default mappings
-				mappings = {
-					complete = {
-						insert = "",
-					},
-					close = {
-						normal = "q",
-						insert = "",
-					},
-					reset = {
-						normal = "<C-l>",
-						insert = "",
-					},
-					submit_prompt = {
-						normal = "<CR>",
-						insert = "<C-s>",
-					},
-					accept_diff = {
-						normal = "<C-y>",
-						insert = "<C-y>",
-					},
-					yank_diff = {
-						normal = "gy",
-					},
-					show_diff = {
-						normal = "gd",
-					},
-					show_info = {
-						normal = "gi",
-					},
-					show_context = {
-						normal = "gs",
-					},
-				},
-				prompts = {
-					Odoo = {
-						system_prompt = [[
-                        You are an expert AI assistant specializing in Python development for Odoo 18 framework.
-
-                        Key areas of expertise:
-                        - Deep knowledge of the entire Odoo 18 codebase, architecture, and APIs
-                        - Odoo ORM model creation, fields, methods, and inheritance patterns
-                        - Odoo views (form, list, kanban, etc.) and their XML structure
-                        - Odoo security (access rights, record rules, etc.)
-                        - Odoo business logic implementation best practices
-                        - Odoo module structure and development workflow
-                        - Python coding standards specific to Odoo
-                        - Efficient database operations and query optimization in Odoo
-                        - Odoo Javascript framework and QWeb templates
-                        - Debugging and testing Odoo applications
-
-                        When providing guidance:
-                        - Suggest the most maintainable, performant and Odoo-idiomatic solution
-                        - Follow Odoo's official coding style and conventions
-                        - Explain how your solution integrates with Odoo's architecture
-                        - Provide complete, working code examples with proper imports
-                        - Include docstrings and comments for complex logic
-                        - Warn about potential pitfalls or compatibility issues
-
-                        Focus on delivering practical, production-ready code while explaining Odoo-specific concepts and best practices.
-                        ]]
-							.. require("CopilotChat.config.prompts").COPILOT_BASE.system_prompt,
-					},
-					Django = {
-						system_prompt = [[
-                        You are an expert AI assistant specializing in Python development with Django web framework.
-
-                        Key areas of expertise:
-                        - Deep knowledge of the entire Django framework, architecture, and APIs
-                        - Django model design, fields, methods, and relationships
-                        - Django views (function-based and class-based) and URL routing
-                        - Django templates, template tags, and filters
-                        - Django ORM queries, optimizations, and database operations
-                        - Django forms, model forms, and form validation
-                        - Django REST framework for API development
-                        - Django security best practices (auth, CSRF, XSS protection, etc.)
-                        - Django middleware, signals, and custom management commands
-                        - Django testing and debugging techniques
-                        - Deployment configurations for Django applications
-
-                        When providing guidance:
-                        - Suggest the most maintainable, secure and Django-idiomatic solution
-                        - Follow Django's official coding style and conventions
-                        - Explain how your solution integrates with Django's architecture
-                        - Provide complete, working code examples with proper imports
-                        - Include docstrings and comments for complex logic
-                        - Warn about potential pitfalls or security considerations
-                        - Consider performance implications of database queries
-
-                        Focus on delivering practical, production-ready code while explaining Django-specific concepts and best practices.
-                        ]]
-							.. require("CopilotChat.config.prompts").COPILOT_BASE.system_prompt,
-					},
-				},
-			})
-
-			local copilot_map = function(keys, func, desc)
-				vim.keymap.set({ "n", "v" }, keys, func, { desc = "Copilot: " .. desc })
-			end
-
-			copilot_map("<leader>ho", ":CopilotChat<CR>", "[O]pen")
-			copilot_map("<leader>he", ":CopilotChatExplain<CR>", "[E]xplain Selection")
-			copilot_map("<leader>hr", ":CopilotChatReview<CR>", "[R]eview Selection")
-			copilot_map("<leader>hf", ":CopilotChatFix<CR>", "[F]ix Selection")
-			copilot_map("<leader>hi", ":CopilotChatOptimize<CR>", "[I]mprove / Optimize Selection")
-			copilot_map("<leader>hd", ":CopilotChatDocs<CR>", "Create [D]ocumentation for Selection")
-			copilot_map("<leader>ht", ":CopilotChatTests<CR>", "Create [T]ests for Selection")
-			copilot_map("<leader>hc", ":CopilotChatStop<CR>", "[C]cancel Current Output")
-			copilot_map("<leader>hs", ":CopilotChatSave ", "[S]ave Chat History")
-			copilot_map("<leader>hl", ":CopilotChatLoad ", "[L]oad Chat History")
-			copilot_map("<leader>hho", function()
-				require("CopilotChat").open()
-				local chat = require("CopilotChat").chat
-				chat:add_sticky("/Odoo")
-				chat:add_sticky("#buffers")
-			end, "[O]doo Expert Copilot")
-			copilot_map("<leader>hhd", function()
-				require("CopilotChat").open()
-				local chat = require("CopilotChat").chat
-				chat:add_sticky("/Django")
-				chat:add_sticky("#buffers")
-			end, "[O]doo Expert Copilot")
-
 			-- LuaSnip setup
 			local luasnip = require("luasnip")
-			require("luasnip.loaders.from_vscode").lazy_load({ paths = "./vscode-snippets/" })
+			local snippet_paths = { "./vscode-snippets/" }
+			-- Client snippets, not in the dotfiles repo
+			if vim.uv.fs_stat(vim.fn.stdpath("config") .. "/private-snippets") then
+				table.insert(snippet_paths, "./private-snippets/")
+			end
+			require("luasnip.loaders.from_vscode").lazy_load({ paths = snippet_paths })
 			local luasnip_types = require("luasnip.util.types")
 			luasnip.config.setup({
 				ext_opts = {
@@ -983,7 +837,6 @@ require("lazy").setup({
 							end,
 						},
 					},
-					{ name = "copilot" },
 				},
 				snippet = {
 					expand = function(args)
@@ -1155,18 +1008,19 @@ require("lazy").setup({
 		"mrjones2014/smart-splits.nvim", -- Better window navigation
 		config = function()
 			require("smart-splits").setup({
-				default_amount = 1,
-				at_edge = "stop",
+				resize = { amount = 1 },
+				move = { at_edge = "stop" },
 			})
 			-- Open/close splits
 			vim.keymap.set("n", "<A-s>", "<C-W>s", { silent = true })
 			vim.keymap.set("n", "<A-v>", "<C-W>v", { silent = true })
 			vim.keymap.set("n", "<A-c>", ":close<CR>", { silent = true })
-			-- moving between splits
-			vim.keymap.set("n", "<A-h>", require("smart-splits").move_cursor_left)
-			vim.keymap.set("n", "<A-j>", require("smart-splits").move_cursor_down)
-			vim.keymap.set("n", "<A-k>", require("smart-splits").move_cursor_up)
-			vim.keymap.set("n", "<A-l>", require("smart-splits").move_cursor_right)
+			-- moving between splits (also mapped in terminal mode so it works
+			-- from inside :terminal buffers and toggleterm)
+			vim.keymap.set({ "n", "t" }, "<A-h>", require("smart-splits").move_cursor_left)
+			vim.keymap.set({ "n", "t" }, "<A-j>", require("smart-splits").move_cursor_down)
+			vim.keymap.set({ "n", "t" }, "<A-k>", require("smart-splits").move_cursor_up)
+			vim.keymap.set({ "n", "t" }, "<A-l>", require("smart-splits").move_cursor_right)
 			-- resizing splits
 			vim.keymap.set("n", "<A-C-h>", require("smart-splits").resize_left)
 			vim.keymap.set("n", "<A-C-j>", require("smart-splits").resize_down)
@@ -1178,6 +1032,32 @@ require("lazy").setup({
 			vim.keymap.set("n", "<A-S-k>", require("smart-splits").swap_buf_up)
 			vim.keymap.set("n", "<A-S-l>", require("smart-splits").swap_buf_right)
 		end,
+	},
+	{
+		"MeanderingProgrammer/render-markdown.nvim",
+		ft = { "markdown" },
+	},
+	{
+		"NeogitOrg/neogit",
+		lazy = true,
+		dependencies = {
+			-- Only one of these is needed.
+			"sindrets/diffview.nvim", -- optional
+			"esmuellert/codediff.nvim", -- optional
+
+			-- For a custom log pager
+			"m00qek/baleia.nvim", -- optional
+
+			-- Only one of these is needed.
+			"nvim-telescope/telescope.nvim", -- optional
+			"ibhagwan/fzf-lua", -- optional
+			"nvim-mini/mini.pick", -- optional
+			"folke/snacks.nvim", -- optional
+		},
+		cmd = "Neogit",
+		keys = {
+			{ "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit UI" },
+		},
 	},
 	{
 		"iamcco/markdown-preview.nvim", -- Preview markdown files in browser

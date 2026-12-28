@@ -14,7 +14,7 @@ byzanz-record \
 	--cursor \
 	--verbose \
 	--delay=1 \
-	--duration=8 \
+	--duration=12 \
 	--x="$X" \
 	--y="$Y" \
 	--width="$W" \

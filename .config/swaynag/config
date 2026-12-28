@@ -10,17 +10,17 @@ button-gap=10
 button-dismiss-gap=0
 border-bottom-size=0
 
-# BEGIN LIGHT
-background=7a4f2f
-text=ffffff
-border=7a4f2f
-button-background=fff3da
-button-text=000000
-# END LIGHT
-## BEGIN DARK
-#background=dfaf7a
-#text=000000
-#border=dfaf7a
-#button-background=222000
-#button-text=ffffff
-### END DARK
+## BEGIN LIGHT
+#background=7a4f2f
+#text=ffffff
+#border=7a4f2f
+#button-background=fff3da
+#button-text=000000
+## END LIGHT
+# BEGIN DARK
+background=dfaf7a
+text=000000
+border=dfaf7a
+button-background=222000
+button-text=ffffff
+## END DARK

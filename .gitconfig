@@ -1,8 +1,8 @@
 [init]
     defaultBranch = master
 [user]
-    name = Miika Nissi
-    email = miika@miikanissi.com
+	name = Miika Nissi
+	email = miika@miikanissi.com
     signingKey = FAF92E7F
 [commit]
     gpgSign = true
@@ -14,3 +14,15 @@
     rebase = false
 [submodule]
 	recurse = true
+[credential]
+	helper = cache --timeout=43200
+[include]
+	path = ~/.gitconfig.local
+[alias]
+    # SAFE: Only deletes branches if they are fully merged
+    gone = "!git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -d"
+
+    # FORCE: Deletes branches regardless of merge status (Great for Squashed PRs)
+    gone-force = "!git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"
+[advice]
+	detachedHead = false

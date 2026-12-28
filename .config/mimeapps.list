@@ -18,11 +18,24 @@ video/mp4=media.desktop
 video/mpeg=media.desktop
 video/webm=media.desktop
 application/pdf=pdf.desktop
-text/html=browser.desktop
-x-scheme-handler/http=browser.desktop
-x-scheme-handler/https=browser.desktop
+text/html=brave-browser.desktop
+x-scheme-handler/http=brave-browser.desktop
+x-scheme-handler/https=brave-browser.desktop
 application/xhtml+xml=browser.desktop
 application/x-shellscript=text.desktop
+x-scheme-handler/discord-409416265891971072=discord-409416265891971072.desktop
+x-scheme-handler/obsidian=obsidian.desktop
+x-scheme-handler/about=brave-browser.desktop
+x-scheme-handler/unknown=brave-browser.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/screenpipe-enterprise=screenpipe-app-handler.desktop
+application/vnd.apple.keynote=text.desktop
+x-scheme-handler/wispr-flow=wispr-flow.desktop
 
 [Added Associations]
 text/markdown=browser.desktop;
+application/vnd.efi.iso=fr.handbrake.ghb.desktop;
+application/x-x509-ca-cert=text.desktop;
+application/x-pkcs12=text.desktop;
+message/rfc822=browser.desktop;
+application/vnd.apple.keynote=text.desktop;
