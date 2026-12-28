@@ -1,135 +1,99 @@
-#TAG (X=no install P=pip install N=npm install),NAME IN PACKAGE MANAGER (or git url),PURPOSE
-X,alacritty,A cross-platform OpenGL terminal emulator
-,alsa-utils,Advanced settings for ALSA
-,apt-listchanges,Show important information on package changes
-,apt-transport-https,Use repositories via HTTPS
-,arandr,Simple GUI for XRandR
-,bat,Can highlight code output and display files
-,bc,A command line calculator
-,blueman,Bluetooth manager
-X,brave-browser,Le Lion Browser
-,btop,Better htop
-,byzanz,A screenrecording utility
-,cifs-utils,Mount SMB shares
-,clang,A C compiler
-,claws-mail,A lightweight and fast email client
-,cmake,Build automation for C
-,coreutils,The GNU Core Utilities
-,cowsay,A speaking cow on the command-line
-,cryptsetup,Manage LUKS encryptions
-,cryptsetup-initramfs, Manage LUKS encryptions
-,curl,A tool to transfer data to or from a server
-X,docker,Containers for dev
-,easytag,A program to add tags to songs
-,eject,Eject specified devices
-,elementary-icon-theme,Elementary OS icon themes
-,feh,A fast and light image viewer
-,ffmpeg,A command-line video manipulation tool
-,firmware-amd-graphics,Free and non-free drivers for AMD GPU
-,firmware-iwlwifi,Drivers for Intel wifi cards
-,firmware-linux,Free and non-free drivers
-,firmware-realtek,Free and non-free drivers for Realtek
-,flameshot,A screenshot utility
-,flatpak,Run sandboxed applications
-,fontconfig,Font configuration
-,fonts-font-awesome,Font Awesome fonts
-,fonts-noto-color-emoji,Noto Color Emoji fonts
-,fonts-symbola,Symbola fonts
-,fonts-ubuntu,Ubuntu fonts
-,fwupd,Update device firmware
-X,fzf,A command-line fuzzy-finder
-,gimp,Graphics and image editor
-,git,A version control system
-X,go,Golang programming language
-,gzip,Compress files
-,htop,An interactive process viewer
-,hugo,Static site generator framework
-,ifuse,Mount Apple devices
-,imagemagick,Convert and edit images
-,jq,A command-line JSON processor
-,keyctl,A set of utilities for managing the key retention facility in the kernel
-,libayatana-appindicator3-1,Application Indicators
-,libclang-dev,A common development package
-,libnotify-bin,Allows desktop notifications
-,libusbmuxd-tools,USB multiplexor daemon for iPhone
-,libxml2-utils,XML utilities
-,light-locker,A session locker for LightDM
-,ligthdm,A cross-desktop display manager
-,lm-sensors,A daemon to watch sensor values and log problems
-,lxappearance,A GTK+ theme switcher
-,lynx,A terminal based web browser
-,markdown,A text-to-HTML conversion tool for markdown files
-,mesa-utils,GL utilities built by Mesa
-,moreutils,A collection of unix tools
-,mpc,A client for MPD
-,mpd,Music Player Daemon
-,mpv,A media player
-,multitail,Ncurses style logging tool
-,mupdf,A lightweight PDF and E-book viewer
-,murrine-themes,Themes for GTK2
-,ncmpcpp,A client for MPD
-,neofetch,A command-line utility to fetch system information
-X,neovim,An improved Vim
-,net-tools,Collection of networking tools
-,network-manager-gnome,Configures network interfaces
-,network-manager-openvpn-gnome,OpenVPN for Network Manager
-X,nodejs,Back-end JavaScript runtime environment
-,obs-studio,Screen recording tool
-,onboard,Onscreen keyboard
-,openvpn,OpenVPN protocol
-,pandoc,Latex document rendering
-,pavucontrol,Pulse Audio Volume Control
-,pcmanfm,A file browser
-,plymouth,Graphical boot splash
-,plymouth-themes,Graphical boot splash themes
-P,pre-commit,Git hook scripts
-,python3,Python Programming Language
-,python3-pip,Package Installer for Python
-,python3-venv,Create Python virtual environments
-,qbittorrent,Share files legally
-,qt5ct,Customize QT5 theme
-,ripgrep,A line-oriented search tool that recursively searches the current directory for a regex pattern
-,rofi,An application launcher
-,rsync,synchronizes remote and local files
-,shellcheck,Shell script analysis tool
-,slick-greeter,A lightDM greeter
-,slop,A utility tool to use in scripts to select an area of the screen
-,ssh,The Secure Shell Protocol
-,suckless-tools,Tools that suck less
-,sudo,Run programs as superuser
-,sway,A tiling Wayland compositor
-,sway-notification-center,A notification center
-,swayidle,Idle handling for sway
-,swaylock,A screen locker
-,sxiv,Simple X Image Viewer
-,texlive-extra-utils,Latex utilities
-,texlive-fonts-utils,Latex utilities
-,texlive-latex-extra,Latex utilities
-,texlive-latex-recommended,Latex utilities
-,tidy,Html/Xml parser
-,tlp,Optimize laptop battery life
-,tmux,Terminal multiplexer
-,tree,A recursive directory listing program
-,unrar,Uncompress files
-,unzip,Uncompress files
-,uuid-dev,Universally Unique ID library
-,veracrypt,Encrypted files
-,vim-gtk3,A text editor
-,waybar,A status bar
-,wget,Retrieve files from the internet
-,wl-clipboard,Copy and paste at the command-line on Wayland
-,wlsunset,Adjusts the color temperature of your screen
-,wmctrl,Control EWMH compatible X window window managers
-,x11-xkb-utils,X11 keyboard utilities
-,xarchiver,GTK+ frontend to various CLI archivers
-,xautomation,X11 mousekeys
-,xbindkeys,X11 keyboard mapping
-,xclip,Copy and paste at the command-line
-,xdotool,Provides window action utilities on the command line
-,xinput,Control input devices
-,xsel,Retrieve and set X selection
-,xserver-xorg-input-synaptics,Synaptics drivers for trackpad
-,xterm,A basic terminal emulator
-,zathura,A PDF viewer
-,zip,Compress files
-X,zk,CLI tool to take Zettelkasten notes
+source,name,description
+apt,sway,Tiling Wayland compositor
+apt,swaybg,Wallpaper for sway
+apt,swayidle,Lock and turn off the screen when idle
+apt,swaylock,Screen locker
+apt,xwayland,Run X11 programs in sway
+apt,waybar,Status bar
+apt,sway-notification-center,Notifications
+apt,libnotify-bin,Send notifications from scripts
+apt,rofi,Application launcher
+apt,suckless-tools,dmenu for the menu scripts
+apt,kanshi,Monitor profiles
+apt,wlsunset,Warmer screen colors at night
+apt,brightnessctl,Screen brightness keys
+apt,flameshot,Screenshots
+apt,grim,Screenshots in sway
+apt,slurp,Select a part of the screen
+apt,wf-recorder,Screen recording
+apt,wl-clipboard,Clipboard on the command line
+apt,wmctrl,Tells toggle-theme.sh whether sway is running
+apt,gsimplecal,Calendar popup in the bar
+apt,xdg-desktop-portal-wlr,Screen sharing in sway
+apt,x11-xserver-utils,xrdb for the light and dark switch
+apt,libglib2.0-bin,gsettings for GTK themes
+apt,qt5ct,Qt theme settings
+apt,qtwayland5,Qt programs on Wayland
+apt,sddm,Login screen
+apt,plymouth-themes,Boot splash
+apt,pipewire-pulse,Sound
+apt,wireplumber,Sound session manager
+apt,pulseaudio-utils,Volume keys
+apt,alsa-utils,Microphone mute
+apt,pavucontrol,Volume control
+apt,network-manager,Network connections
+apt,nm-connection-editor,Network settings
+apt,blueman,Bluetooth manager
+apt,fonts-font-awesome,Icons in the bar
+apt,fonts-noto-color-emoji,Emoji
+apt,fonts-ubuntu,Ubuntu fonts
+apt,alacritty,Terminal
+apt,tmux,Terminal multiplexer
+apt,bash-completion,Tab completion
+apt,bat,cat with syntax highlighting
+apt,btop,System monitor
+apt,htop,Process viewer
+apt,fzf,Fuzzy finder
+apt,ripgrep,Fast text search
+apt,jq,JSON on the command line
+apt,tree,Directory listing
+apt,curl,Transfer data from URLs
+apt,wget,Download files
+apt,rsync,Sync files
+apt,zip,Create zip files
+apt,unzip,Extract zip files
+apt,lm-sensors,CPU temperature
+apt,cowsay,A speaking cow
+apt,pcmanfm,File manager
+apt,xarchiver,Archive manager
+apt,loupe,Image viewer
+apt,evince,PDF viewer
+apt,mpv,Video player
+apt,mpd,Music server
+apt,mpc,Control mpd from the command line
+apt,ncmpcpp,Music player for mpd
+apt,ffmpeg,Convert audio and video
+apt,yt-dlp,Download videos
+apt,imagemagick,Convert images
+apt,gimp,Image editor
+apt,inkscape,Vector graphics
+apt,obs-studio,Record and stream the screen
+apt,git,Version control
+apt,gh,GitHub on the command line
+apt,build-essential,C compiler and make
+apt,cmake,Build tool
+apt,golang-go,Go
+apt,python3-pip,Python packages
+apt,python3-venv,Python virtual environments
+apt,pre-commit,Git hooks
+apt,shellcheck,Check shell scripts
+apt,sqlite3,SQLite databases
+apt,pandoc,Convert documents
+apt,texlive-xetex,PDF output for pandoc
+apt,texlive-latex-extra,LaTeX packages
+apt,vim-gtk3,Vim with clipboard support
+apt,flatpak,Sandboxed programs
+apt,fwupd,Firmware updates
+apt,tlp,Longer battery life
+apt,earlyoom,Stops a full memory from freezing the system
+apt,restic,Backups
+flatpak,com.github.themix_project.Oomox,Makes the GTK and icon themes
+manual,nvim,Editor: https://github.com/neovim/neovim/blob/master/INSTALL.md
+manual,brave-browser,Web browser: https://brave.com/linux/
+manual,signal-desktop,Messages: https://signal.org/download/linux/
+manual,docker,Containers: https://docs.docker.com/engine/install/debian/
+manual,node,JavaScript through nvm: https://github.com/nvm-sh/nvm
+manual,uv,Python tools: https://docs.astral.sh/uv/getting-started/installation/
+manual,hugo,Website generator: https://gohugo.io/installation/linux/
+manual,zk,Notes: https://github.com/zk-org/zk
+manual,claude,Claude Code: https://code.claude.com/docs/en/setup

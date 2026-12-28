@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
-# curls the Ubuntu/Ubuntu Mono Nerd Fonts v3.2.1 and installs it to ~/.local/share/fonts
-dl_dir=${XDG_DOWNLOAD_DIR:-$HOME/Downloads}
-curl -L https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/UbuntuMono.zip -o "$dl_dir"/UbuntuMono.zip
-unzip -u "$dl_dir"/UbuntuMono.zip -d ~/.local/share/fonts/
-curl -L https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/Ubuntu.zip -o "$dl_dir"/Ubuntu.zip
-unzip -u "$dl_dir"/Ubuntu.zip -d ~/.local/share/fonts/
-fc-cache -fv
+# Installs the Ubuntu and Ubuntu Mono Nerd Fonts to ~/.local/share/fonts
+set -euo pipefail
+
+version=v3.3.0
+fonts=~/.local/share/fonts
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+mkdir -p "$fonts"
+for font in UbuntuMono Ubuntu; do
+    curl -fL -o "$tmp/$font.zip" "https://github.com/ryanoasis/nerd-fonts/releases/download/$version/$font.zip"
+    unzip -qo "$tmp/$font.zip" '*.ttf' -d "$fonts"
+done
+fc-cache -f

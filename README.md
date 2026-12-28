@@ -30,9 +30,9 @@ take whatever is useful to you.
 | Shell | [Bash](https://www.gnu.org/software/bash/) ([config](.bashrc)) |
 | Editor | [Neovim](https://neovim.io/) ([config](.config/nvim)), and plain [Vim](https://www.vim.org/) for quick edits ([config](.vim)) |
 | Files | [PCManFM](https://wiki.archlinux.org/title/PCManFM) |
-| PDFs | [zathura](https://pwmt.org/projects/zathura/) ([config](.config/zathura)) |
+| PDFs | [Evince](https://apps.gnome.org/Evince/) |
 | Music | [MPD](https://www.musicpd.org/) and [ncmpcpp](https://github.com/ncmpcpp/ncmpcpp) ([config](.config/ncmpcpp)) |
-| Login screen | [LightDM](https://github.com/canonical/lightdm) |
+| Login screen | [SDDM](https://github.com/sddm/sddm) |
 | Font | Ubuntu Mono Nerd Font |
 
 ## Light and dark
@@ -89,6 +89,10 @@ themes, and pick a Sway profile:
 ~/.local/bin/install_icon_themes.sh
 ~/.local/bin/sway-mode.sh default
 ```
+
+`install_programs.sh` is for Debian 13 with contrib and non-free turned on. It installs what
+it can from Debian and Flathub, then lists the few programs you have to get yourself. Run
+it with `-n` to see what is missing first.
 
 The icon themes are a release download because they are about 80,000 small files each.
 
