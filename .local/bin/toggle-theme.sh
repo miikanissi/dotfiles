@@ -59,7 +59,17 @@ refresh() {
     if [[ "$(wmctrl -m | grep Name | awk '{print $2}')" == "wlroots" ]]; then
         pkill waybar && swaymsg reload
     fi
+    claude_theme "$1"
     reload_running "$1"
+}
+# Claude Code reloads a theme file when it changes, also in running sessions, so every
+# profile uses one theme called modus and its file is swapped. $1 is dark or light.
+claude_theme() {
+    local src=~/.config/claude-themes/modus-vivendi.json dir
+    [ "$1" = light ] && src=~/.config/claude-themes/modus-operandi.json
+    for dir in ~/.claude*/themes; do
+        [ -d "$dir" ] && cat "$src" >"$dir/modus.json"
+    done
 }
 # Programs that are already running don't reread their config. $1 is dark or light.
 reload_running() {
@@ -68,14 +78,6 @@ reload_running() {
     done
     tmux info >/dev/null 2>&1 || return 0
     tmux source-file ~/.config/tmux/tmux.conf
-    # Claude Code's "auto" theme asks the terminal for its background again only when it
-    # gets a theme-change report (CSI ?997;1n dark, ?997;2n light). Neither alacritty 0.15
-    # nor tmux 3.5 sends one, so hand it to each Claude pane as input.
-    local report=31
-    [ "$1" = light ] && report=32
-    tmux list-panes -a -F '#{pane_id} #{pane_current_command}' | while read -r pane cmd; do
-        [ "$cmd" = claude ] && tmux send-keys -t "$pane" -H 1b 5b 3f 39 39 37 3b "$report" 6e
-    done
     return 0
 }
 dark() {
